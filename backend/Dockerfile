@@ -6,6 +6,8 @@ RUN apt-get update && \
 
 WORKDIR /app
 
+COPY server.cpp httplib.h ./
+
 COPY watch.sh /usr/local/bin/watch.sh
 
 RUN chmod +x /usr/local/bin/watch.sh
