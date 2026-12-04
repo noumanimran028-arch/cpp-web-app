@@ -1,0 +1,130 @@
+.container {
+  max-width: 460px;
+  margin: 40px auto;
+  padding: 24px;
+  border-radius: 12px;
+  background: #18181b;
+  color: #f4f4f5;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  margin: 4px 0 20px;
+  color: #a1a1aa;
+  font-size: 0.95rem;
+}
+
+.student-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.student-form input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #3f3f46;
+  background: #27272a;
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.student-form input:disabled {
+  opacity: 0.6;
+}
+
+.load-btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #22c55e;
+  color: #052e16;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.load-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.spinner-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #4ade80;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-box {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+  margin-bottom: 16px;
+}
+
+.report-card {
+  padding: 16px;
+  border-radius: 10px;
+  background: #27272a;
+  border: 1px solid #3f3f46;
+}
+
+.card-heading {
+  margin: 0 0 12px;
+  color: #4ade80;
+}
+
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #3f3f46;
+}
+
+.report-row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  color: #a1a1aa;
+}
+
+.value {
+  font-weight: 600;
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+  font-weight: 600;
+}

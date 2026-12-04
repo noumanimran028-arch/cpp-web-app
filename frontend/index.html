@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>C++ Class to HTML</title>
+</head>
+<body>
+  <h2>C++ Class Report</h2>
+  <button onclick="loadReport()">Report Load Karo</button>
+  <p id="output">Yahan result aayega...</p>
+
+  <script>
+    async function loadReport() {
+      const response = await fetch("http://localhost:8080/report");
+      const data = await response.json();
+      console.log(data);
+      document.getElementById("output").innerText =
+        `User: ${data.user} | Message: ${data.message} | Score: ${data.score}`;
+    }
+  </script>
+</body>
+</html>
