@@ -1,2 +1,21 @@
 *.gch
 node_modules/
+
+# Compiled files
+backend/server
+*.gch
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+frontend/frontend/dist/
+
+# Installers
+*.deb
+
+# Environment variables
+.env
+.env.*
+!.env.example

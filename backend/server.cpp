@@ -121,5 +121,4 @@ if (!server.listen("0.0.0.0", port)) {
     cerr << "Server failed to start!" << endl;
     return 1;
 }cout << "C++ Backend running at http://localhost:8080" << endl;
-server.listen("localhost", 8080);
 }

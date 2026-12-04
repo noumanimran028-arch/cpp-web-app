@@ -1,0 +1,9 @@
+services:
+  cpp-server:
+    build: .
+    container_name: lms-cpp-server
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+    restart: unless-stopped
