@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 
-const API_URL = "https://broken-accommodations-servers-duke.trycloudflare.com/person";
+const API_URL = "https://cppwebapp-uz88xnwl.back4.app/person";
 
 function App() {
   const [name, setName] = useState("");
