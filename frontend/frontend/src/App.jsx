@@ -1,8 +1,8 @@
 import { useState } from "react";
 import "./App.css";
 
-const API_URL = "https://cppwebapp-uz88xnwl.back4.app/person";
-
+//const API_URL = "https://cppwebapp-uz88xnwl.back4.app/person";
+  const API_URL = "http://localhost:8080/person";
 function App() {
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
