@@ -120,19 +120,19 @@ export default function Navbar() {
 {user && role === "admin" && (
   <>
     <NavLink to="/createStudent">
-      Create Student
+      Student sign up
     </NavLink>
 
     <NavLink to="/createTeacher">
-      Create Teacher
+     Teacher sign up
     </NavLink>
 
     <NavLink to="/studentData">
-      Student Data
+      Add student +
     </NavLink>
 
     <NavLink to="/teacherData">
-      Teacher Data
+      Add teacher +
     </NavLink>
 
     <NavLink to="/fetchUsers">
