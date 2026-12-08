@@ -285,14 +285,15 @@
    320px NAVBAR OVERLAP FIX
 ================================= */
 
+/* Mobile Navbar Spacing Fix */
+@media (max-width: 480px) {
+    .student-data-page {
+        padding: 230px 12px 25px !important;
+    }
+}
+
 @media (max-width: 320px) {
     .student-data-page {
-        padding: 150px 12px 25px !important;
-        min-height: 100vh;
-        box-sizing: border-box;
-    }
-
-    .student-data-container {
-        margin-top: 0;
+        padding: 230px 12px 25px !important;
     }
 }
