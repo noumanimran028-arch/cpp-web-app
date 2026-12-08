@@ -159,3 +159,22 @@
     font-size: 14px;
   }
 }
+
+/* Default: No Top Spacing */
+.student-data-page {
+  padding-top: 0 !important;
+}
+
+/* Fix Navbar Overlap on 320px */
+
+@media (max-width: 320px) {
+  .create-teacher-page {
+      padding: 150px 12px 25px !important;
+      align-items: flex-start;
+  }
+
+  .teacher-form-card {
+      margin-top: 10px;
+      padding: 20px 15px;
+  }
+}

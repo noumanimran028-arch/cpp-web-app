@@ -249,3 +249,17 @@
     }
 
 }
+
+/* Fix Navbar Overlap on 320px */
+
+@media (max-width: 320px) {
+    .create-student-page {
+        padding: 150px 12px 25px !important;
+        align-items: flex-start;
+    }
+
+    .student-form-card {
+        margin-top: 10px;
+        padding: 22px 15px;
+    }
+}
