@@ -139,9 +139,7 @@ export default function Navbar() {
       See Roles
     </NavLink>
 
-    <NavLink to="/signUp">
-      Sign Up
-    </NavLink>
+    
   </>
 )}
 
