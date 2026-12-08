@@ -1,0 +1,251 @@
+
+/* =================================
+   CREATE STUDENT PAGE
+================================= */
+
+.create-student-page {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #fafaff;
+    color: #1a1a2e;
+}
+
+/* =================================
+   FORM CARD
+================================= */
+
+.student-form-card {
+    width: 100%;
+    max-width: 550px;
+    padding: 40px;
+    background: #ffffff;
+    border: 2px solid #e4e2ff;
+    border-radius: 20px;
+
+    box-shadow: 0 18px 40px -22px rgba(108, 99, 255, 0.35);
+
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.student-form-card:hover {
+    transform: translateY(-4px);
+    border-color: #6c63ff;
+    box-shadow: 0 22px 45px -20px rgba(108, 99, 255, 0.45);
+}
+
+/* =================================
+   HEADING
+================================= */
+
+.student-form-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.student-form-heading h1 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 14px;
+    color: #16163a;
+}
+
+.student-form-heading p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #44445a;
+    margin: 0;
+}
+
+/* =================================
+   FORM
+================================= */
+
+.student-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.student-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.student-input-group label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f1f4d;
+}
+
+.student-input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #e4e2ff;
+    border-radius: 10px;
+    outline: none;
+
+    background: #fafaff;
+    color: #1a1a2e;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.student-input-group input::placeholder {
+    color: #9999ae;
+}
+
+.student-input-group input:focus {
+    border-color: #6c63ff;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.12);
+}
+
+/* =================================
+   SUBMIT BUTTON
+================================= */
+
+.student-submit-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px 25px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #6c63ff, #8a7bff);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 12px 26px -12px rgba(108, 99, 255, 0.8);
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                opacity 0.25s ease;
+}
+
+.student-submit-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    opacity: 0.95;
+    box-shadow: 0 16px 32px -12px rgba(108, 99, 255, 0.9);
+}
+
+.student-submit-btn:active {
+    transform: translateY(0);
+}
+
+.student-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =================================
+   SUCCESS MESSAGE
+================================= */
+
+.student-success {
+    margin-top: 25px;
+    padding: 16px;
+    border: 1px solid #a7e8c0;
+    border-radius: 10px;
+    background: #effcf4;
+    color: #176b3a;
+    overflow-wrap: anywhere;
+}
+
+.student-success strong {
+    font-size: 16px;
+}
+
+.student-success p {
+    margin: 6px 0 0;
+    color: #176b3a;
+    font-size: 14px;
+}
+
+/* =================================
+   ERROR MESSAGE
+================================= */
+
+.student-error {
+    margin-top: 25px;
+    padding: 16px;
+    border: 1px solid #ffc4c4;
+    border-radius: 10px;
+    background: #fff2f2;
+    color: #b42318;
+}
+
+.student-error strong {
+    font-size: 16px;
+}
+
+.student-error p {
+    margin: 6px 0 0;
+    color: #b42318;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    .create-student-page {
+        padding: 35px 15px;
+    }
+
+    .student-form-card {
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    .student-form-heading h1 {
+        font-size: 1.8rem;
+    }
+
+    .student-input-group input {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .student-submit-btn {
+        padding: 13px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .student-form-card {
+        padding: 22px 15px;
+    }
+
+    .student-form-heading h1 {
+        font-size: 1.5rem;
+    }
+
+    .student-form-heading p {
+        font-size: 13px;
+    }
+
+}

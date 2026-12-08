@@ -1,124 +1,426 @@
+/*
 #include "httplib.h"
-#include <chrono>
-#include <iostream>
-#include <sstream>
-#include <string>
-#include <thread>
-#include <cstdlib>
-using namespace std;
+#include "json.hpp"
 
-class Person {
+#include <iostream>
+#include <string>
+
+using namespace std;
+using json = nlohmann::json;
+
+class Student {
+
 private:
     string name;
-    string role;
-    int attendence;
     string status;
-    string grade;
-
-    void calculateMetrics() {
-        if (attendence >= 90) {
-            status = "Eligible";
-            grade = "A+";
-        } else if (attendence >= 85) {
-            status = "Eligible";
-            grade = "A";
-        } else if (attendence >= 75) {
-            status = "Warning";
-            grade = "B";
-        } else {
-            status = "Short Attendance";
-            grade = "C";
-        }
-    }
 
 public:
-    Person(string n, string r, int a)
-        : name(n), role(r), attendence(a) {
-        calculateMetrics();
-    }
 
-    string toJson() const {
-        ostringstream out;
-        out << R"({"name":")" << name
-            << R"(","role":")" << role
-            << R"(","attendence":)" << attendence
-            << R"(,"status":")" << status
-            << R"(","grade":")" << grade << R"("})";
-        return out.str();
+    // Default Constructor
+    Student() {}
+
+    // Parameterized Constructor
+    Student(string name, string status)
+        : name(name), status(status) {}
+
+    // Convert Object into JSON
+    json toJson() const {
+
+        json data;
+
+        data["name"] = name;
+        data["status"] = status;
+
+        return data;
     }
 };
 
-// Simple JSON string value extractor (bina kisi extra library ke)
-string getJsonString(const string& body, const string& key) {
-    string searchKey = "\"" + key + "\":\"";
-    size_t start = body.find(searchKey);
-    if (start == string::npos) return "";
-    start += searchKey.length();
-    size_t end = body.find("\"", start);
-    if (end == string::npos) return "";
-    return body.substr(start, end - start);
-}
+// Static Array of 100 Student Objects
+Student students[100];
 
-// Safe JSON int value extractor
-int getJsonInt(const string& body, const string& key) {
-    string searchKey = "\"" + key + "\":";
-    size_t start = body.find(searchKey);
-    if (start == string::npos) return 0;
-    start += searchKey.length();
-    size_t end = body.find_first_of(",}", start);
-    if (end == string::npos) end = body.length();
-
-    string numStr = body.substr(start, end - start);
-    try {
-        return stoi(numStr);
-    } catch (...) {
-        return 0;
-    }
-}
+int totalStudents = 0;
 
 int main() {
-    httplib::Server server;
 
-    // CORS headers
-    server.set_default_headers({
+    httplib::Server svr;
+
+    // CORS Settings
+    svr.set_default_headers({
         {"Access-Control-Allow-Origin", "*"},
         {"Access-Control-Allow-Methods", "GET, POST, OPTIONS"},
         {"Access-Control-Allow-Headers", "Content-Type"}
     });
 
-    server.Options(R"(.*)", [](const httplib::Request&, httplib::Response& res) {
-        res.status = 204;
+    // OPTIONS Request
+    svr.Options(".*", [](const httplib::Request& req,
+                         httplib::Response& res) {
+
+        res.status = 200;
+
     });
 
-    // Purana GET route (default data ke liye)
-    server.Get("/person", [](const httplib::Request&, httplib::Response& res) {
-        Person p("Muzammil Ashfaq", "Student of Software Engineering", 100);
-        res.set_content(p.toJson(), "application/json");
+    // POST Endpoint - Add Student
+    svr.Post("/api/student", [](const httplib::Request& req,
+                                httplib::Response& res) {
+
+        try {
+
+            // Receive JSON from React
+            json data = json::parse(req.body);
+
+            // Extract Values
+            string name = data.at("name").get<string>();
+            string status = data.at("status").get<string>();
+
+            // Check Array Capacity
+            if (totalStudents >= 100) {
+
+                res.status = 400;
+
+                json error;
+
+                error["message"] = "Student limit reached";
+
+                res.set_content(
+                    error.dump(),
+                    "application/json"
+                );
+
+                return;
+            }
+
+            // Create Student Object
+            students[totalStudents] = Student(name, status);
+
+            // Increase Student Count
+            totalStudents++;
+
+            // Print Data in Terminal
+            cout << "\nStudent Added Successfully!" << endl;
+
+            cout << "Student Name: " << name << endl;
+            cout << "Student Status: " << status << endl;
+
+            cout << "Total Students: "
+                 << totalStudents << endl;
+
+            // Send Response to React
+            res.set_content(
+                students[totalStudents - 1].toJson().dump(),
+                "application/json"
+            );
+
+        }
+        catch (const exception& e) {
+
+            res.status = 400;
+
+            json error;
+
+            error["message"] = e.what();
+
+            res.set_content(
+                error.dump(),
+                "application/json"
+            );
+
+        }
+
     });
 
-    // Naya POST route (Form data receive, calculate, aur return karne ke liye)
-    server.Post("/person", [](const httplib::Request& req, httplib::Response& res) {
-        string name = getJsonString(req.body, "name");
-        string role = getJsonString(req.body, "role");
-        int attendence = getJsonInt(req.body, "attendence");
+    // GET Endpoint - Get All Students
+    svr.Get("/api/students", [](const httplib::Request& req,
+                                httplib::Response& res) {
 
-        // Agar aap chahte hain ke calculation ke dauran thori der wait ho to uncomment karein:
-        // this_thread::sleep_for(chrono::seconds(2));
+        // Create JSON Array
+        json data = json::array();
 
-        Person p(name, role, attendence);
-        cout << "Processed & Sent: " << p.toJson() << endl;
+        // Loop Through All Students
+        for (int i = 0; i < totalStudents; i++) {
 
-        res.set_content(p.toJson(), "application/json");
+            data.push_back(students[i].toJson());
+
+        }
+
+        // Send All Students to React
+        res.set_content(
+            data.dump(),
+            "application/json"
+        );
+
     });
 
-    const char* portEnv = getenv("PORT");
+    cout << "Server running on http://localhost:8080" << endl;
 
-int port = portEnv ? stoi(portEnv) : 8080;
+    // Start Server
+    svr.listen("0.0.0.0", 8080);
 
-cout << "C++ Backend running on port: " << port << endl;
+    return 0;
+}
+*/
 
-if (!server.listen("0.0.0.0", port)) {
-    cerr << "Server failed to start!" << endl;
-    return 1;
-}cout << "C++ Backend running at http://localhost:8080" << endl;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "httplib.h"
+#include "json.hpp"
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+using json = nlohmann::json;
+
+// Student Class
+class Student {
+    public:
+        string uid;
+        double obtainedMarks = 0;
+        double totalMarks = 0;
+        double percent = 0;
+    
+        json toJson() const {
+            return {
+                {"uid", uid},
+                {"obtainedMarks", obtainedMarks},
+                {"totalMarks", totalMarks},
+                {"percent", percent}
+            };
+        }
+    };
+
+// Teacher Class
+class Teacher {
+    public:
+        string uid;
+        double progressRate = 0;
+        string report;
+    
+        json toJson() const {
+            return {
+                {"uid", uid},
+                {"progressRate", progressRate},
+                {"report", report}
+            };
+        }
+    };
+
+// Arrays
+Student students[100];
+Teacher teachers[10];
+
+int totalStudents = 0;
+int totalTeachers = 0;
+
+
+// Admin Adds Student Marks
+void addStudentMarks(const httplib::Request& req,
+                     httplib::Response& res) {
+    try {
+        json data = json::parse(req.body);
+
+        string uid = data.value("uid", "");
+        double obtained = data.at("obtainedMarks").get<double>();
+        double total = data.at("totalMarks").get<double>();
+        
+        if (uid.empty() || total <= 0 ||
+            obtained < 0 || obtained > total) {
+            res.status = 400;
+            res.set_content(
+                R"({"message":"Invalid student marks"})",
+                "application/json"
+            );
+            return;
+        }
+
+        double percent = obtained / total * 100;
+        for (int i = 0; i < totalStudents; i++) {
+            if (students[i].uid == uid) {
+                students[i].obtainedMarks = obtained;
+                students[i].totalMarks = total;
+                students[i].percent = percent;
+                res.set_content(
+                    students[i].toJson().dump(),
+                    "application/json"
+                );
+                return;
+            }
+        }
+
+        if (totalStudents >= 100) {
+            res.status = 400;
+            res.set_content(
+                R"({"message":"Student limit reached"})",
+                "application/json"
+            );
+            return;
+        }
+
+        students[totalStudents].uid = uid;
+        students[totalStudents].obtainedMarks = obtained;
+        students[totalStudents].totalMarks = total;
+        students[totalStudents].percent = percent;
+        totalStudents++;
+
+        res.set_content(
+            students[totalStudents - 1].toJson().dump(),
+            "application/json"
+        );
+    }
+    catch (const exception& e) {
+        res.status = 400;
+        res.set_content(
+            R"({"message":"Invalid data"})",
+            "application/json"
+        );
+    }
+}
+
+
+// Student Gets Own Marks
+void getStudentMarks(const httplib::Request& req,
+                     httplib::Response& res) {
+    string uid = req.matches[1];
+
+    for (int i = 0; i < totalStudents; i++) {
+        if (students[i].uid == uid) {
+            res.set_content(
+                students[i].toJson().dump(),
+                "application/json"
+            );
+            return;
+        }
+    }
+
+    res.status = 404;
+    res.set_content(
+        R"({"message":"Student marks not found"})",
+        "application/json"
+    );
+}
+
+
+// Admin Adds Teacher Progress
+void addTeacherProgress(const httplib::Request& req,
+                        httplib::Response& res) {
+    try {
+        json data = json::parse(req.body);
+
+        string uid = data.value("uid", "");
+        double progress = data.at("progressRate").get<double>();
+        string report = data.value("report", "");
+
+        if (uid.empty() || progress < 0 || progress > 100) {
+            res.status = 400;
+            res.set_content(
+                R"({"message":"Invalid teacher progress"})",
+                "application/json"
+            );
+            return;
+        }
+
+        for (int i = 0; i < totalTeachers; i++) {
+            if (teachers[i].uid == uid) {
+                teachers[i].progressRate = progress;
+                teachers[i].report = report;
+
+                res.set_content(
+                    teachers[i].toJson().dump(),
+                    "application/json"
+                );
+                return;
+            }
+        }
+
+        if (totalTeachers >= 10) {
+            res.status = 400;
+            res.set_content(
+                R"({"message":"Teacher limit reached"})",
+                "application/json"
+            );
+            return;
+        }
+
+        teachers[totalTeachers].uid = uid;
+        teachers[totalTeachers].progressRate = progress;
+        teachers[totalTeachers].report = report;
+
+        totalTeachers++;
+
+        res.set_content(
+            teachers[totalTeachers - 1].toJson().dump(),
+            "application/json"
+        );
+    }
+    catch (const exception& e) {
+        res.status = 400;
+        res.set_content(
+            R"({"message":"Invalid data"})",
+            "application/json"
+        );
+    }
+}
+
+
+// Teacher Gets Own Progress
+void getTeacherProgress(const httplib::Request& req,
+                        httplib::Response& res) {
+    string uid = req.matches[1];
+
+    for (int i = 0; i < totalTeachers; i++) {
+        if (teachers[i].uid == uid) {
+            res.set_content(
+                teachers[i].toJson().dump(),
+                "application/json"
+            );
+            return;
+        }
+    }
+
+    res.status = 404;
+    res.set_content(
+        R"({"message":"Teacher progress not found"})",
+        "application/json"
+    );
+}
+
+
+// Main Function
+int main() {
+    httplib::Server svr;
+
+    svr.set_default_headers({
+        {"Access-Control-Allow-Origin", "*"},
+        {"Access-Control-Allow-Methods", "GET, POST, OPTIONS"},
+        {"Access-Control-Allow-Headers", "Content-Type, Authorization"}
+    });
+
+    svr.Options(".*", [](const httplib::Request& req,
+                         httplib::Response& res) {
+        res.status = 200;
+    });
+
+    svr.Post("/api/student/marks", addStudentMarks);
+    svr.Get(R"(/api/student/marks/([^/]+))", getStudentMarks);
+
+    svr.Post("/api/teacher/progress", addTeacherProgress);
+    svr.Get(R"(/api/teacher/progress/([^/]+))", getTeacherProgress);
+
+    cout << "Server running on port 8080" << endl;
+
+    svr.listen("0.0.0.0", 8080);
+
+    return 0;
 }

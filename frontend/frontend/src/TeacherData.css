@@ -1,0 +1,248 @@
+
+.teacher-data-page {
+    width: 100%;
+    min-height: 80vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a2e;
+}
+
+.teacher-data-container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* Heading */
+
+.teacher-data-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.teacher-data-heading h1 {
+    color: #16163a;
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.teacher-data-heading p {
+    color: #44445a;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Form Card */
+
+.teacher-progress-card {
+    background: #ffffff;
+    border: 2px solid #e4e2ff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(108, 99, 255, 0.08);
+    transition: 0.3s ease;
+}
+
+.teacher-progress-card:hover {
+    border-color: #6c63ff;
+    box-shadow: 0 12px 30px rgba(108, 99, 255, 0.14);
+}
+
+.teacher-progress-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.teacher-progress-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.teacher-progress-input label {
+    color: #1f1f4d;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.teacher-progress-input input,
+.teacher-progress-input textarea {
+    width: 100%;
+    padding: 13px 15px;
+    box-sizing: border-box;
+    border: 1.5px solid #e4e2ff;
+    border-radius: 10px;
+    outline: none;
+    background: #fafaff;
+    color: #1a1a2e;
+    font-size: 15px;
+    font-family: inherit;
+    transition: 0.3s ease;
+}
+
+.teacher-progress-input textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.teacher-progress-input input:focus,
+.teacher-progress-input textarea:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12);
+    background: #ffffff;
+}
+
+.teacher-progress-input input::placeholder,
+.teacher-progress-input textarea::placeholder {
+    color: #9999ad;
+}
+
+/* Button */
+
+.teacher-progress-btn {
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6c63ff, #8a7bff);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.2);
+    transition: 0.3s ease;
+}
+
+.teacher-progress-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+}
+
+/* Message */
+
+.teacher-progress-message {
+    margin: 20px 0 0;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: #f0efff;
+    border: 1px solid #d5d1ff;
+    color: #5148c9;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Reports Section */
+
+.teacher-reports-section {
+    margin-top: 40px;
+}
+
+.teacher-reports-section h2 {
+    color: #1f1f4d;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.teacher-empty-message {
+    color: #77778b;
+    background: #ffffff;
+    border: 2px solid #e4e2ff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Report Cards */
+
+.teacher-reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.teacher-report-item {
+    background: #ffffff;
+    border: 2px solid #e4e2ff;
+    border-radius: 14px;
+    padding: 22px;
+    transition: 0.3s ease;
+}
+
+.teacher-report-item:hover {
+    border-color: #6c63ff;
+    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.teacher-report-header {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e4e2ff;
+}
+
+.teacher-report-item span {
+    display: block;
+    color: #77778b;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.teacher-report-item p {
+    color: #1f1f4d;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.teacher-report-description {
+    padding-top: 18px;
+}
+
+.teacher-report-description p {
+    color: #44445a;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .teacher-data-page {
+        padding: 30px 15px;
+    }
+
+    .teacher-progress-card {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .teacher-progress-card {
+        padding: 20px 15px;
+    }
+
+    .teacher-report-item {
+        padding: 18px;
+    }
+
+    .teacher-report-header {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .teacher-reports-section h2 {
+        font-size: 20px;
+    }
+}

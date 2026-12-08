@@ -1,0 +1,228 @@
+.student-data-page {
+    width: 100%;
+    min-height: 80vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a2e;
+}
+
+.student-data-container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.student-data-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.student-data-heading h1 {
+    color: #16163a;
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.student-data-heading p {
+    color: #44445a;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Marks Form Card */
+
+.student-marks-card {
+    background: #ffffff;
+    border: 2px solid #e4e2ff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(108, 99, 255, 0.08);
+    transition: 0.3s ease;
+}
+
+.student-marks-card:hover {
+    border-color: #6c63ff;
+    box-shadow: 0 12px 30px rgba(108, 99, 255, 0.14);
+}
+
+.student-marks-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.student-marks-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.student-marks-input label {
+    color: #1f1f4d;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.student-marks-input input {
+    width: 100%;
+    padding: 13px 15px;
+    box-sizing: border-box;
+    border: 1.5px solid #e4e2ff;
+    border-radius: 10px;
+    outline: none;
+    background: #fafaff;
+    color: #1a1a2e;
+    font-size: 15px;
+    font-family: inherit;
+    transition: 0.3s ease;
+}
+
+.student-marks-input input:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12);
+    background: #ffffff;
+}
+
+.student-marks-input input::placeholder {
+    color: #9999ad;
+}
+
+/* Add Marks Button */
+
+.student-marks-btn {
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6c63ff, #8a7bff);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.2);
+    transition: 0.3s ease;
+}
+
+.student-marks-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+}
+
+/* Message */
+
+.student-marks-message {
+    margin: 20px 0 0;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: #f0efff;
+    border: 1px solid #d5d1ff;
+    color: #5148c9;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Added Students Section */
+
+.student-added-section {
+    margin-top: 40px;
+}
+
+.student-added-section h2 {
+    color: #1f1f4d;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.student-empty-message {
+    color: #77778b;
+    background: #ffffff;
+    border: 2px solid #e4e2ff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Student Marks List */
+
+.student-marks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.student-marks-item {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    background: #ffffff;
+    border: 2px solid #e4e2ff;
+    border-radius: 14px;
+    padding: 22px;
+    transition: 0.3s ease;
+}
+
+.student-marks-item:hover {
+    border-color: #6c63ff;
+    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.student-marks-item span {
+    display: block;
+    color: #77778b;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.student-marks-item p {
+    color: #1f1f4d;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .student-data-page {
+        padding: 30px 15px;
+    }
+
+    .student-marks-item {
+        grid-template-columns: 1fr 1fr;
+        padding: 18px;
+    }
+
+    .student-marks-item div:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .student-marks-card {
+        padding: 20px 15px;
+    }
+
+    .student-marks-item {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .student-marks-item div:first-child {
+        grid-column: auto;
+    }
+
+    .student-added-section h2 {
+        font-size: 20px;
+    }
+}

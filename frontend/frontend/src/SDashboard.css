@@ -1,0 +1,289 @@
+
+.student-dashboard-page {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: #fafaff;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a2e;
+  }
+  
+  .student-dashboard-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  
+  .student-dashboard-header {
+    margin-bottom: 30px;
+  }
+  
+  .student-dashboard-header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: #16163a;
+    margin: 0 0 8px;
+  }
+  
+  .student-dashboard-header p {
+    color: #44445a;
+    font-size: 16px;
+    margin: 0;
+  }
+  
+  /* Welcome Card */
+  
+  .student-welcome-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #6c63ff, #8a7bff);
+    border-radius: 16px;
+    color: white;
+    box-shadow: 0 8px 22px rgba(108, 99, 255, 0.16);
+  }
+  
+  .student-welcome-label {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+  
+  .student-welcome-card h2 {
+    font-size: 25px;
+    margin: 8px 0;
+    color: white;
+    overflow-wrap: anywhere;
+  }
+  
+  .student-welcome-card p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+  }
+  
+  .student-role-badge {
+    padding: 9px 18px;
+    border-radius: 30px;
+    background: white;
+    color: #6c63ff;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  
+  /* Account Card */
+  
+  .student-account-card,
+  .student-marks-card {
+    padding: 28px;
+    margin-bottom: 25px;
+    background: white;
+    border: 2px solid #e4e2ff;
+    border-radius: 16px;
+    transition: 0.3s ease;
+  }
+  
+  .student-account-card:hover,
+  .student-marks-card:hover {
+    border-color: #6c63ff;
+    box-shadow: 0 8px 24px rgba(108, 99, 255, 0.09);
+  }
+  
+  .student-account-card h2,
+  .student-marks-header h2 {
+    color: #1f1f4d;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 22px;
+  }
+  
+  .student-account-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  
+  .student-detail-item {
+    padding: 16px;
+    background: #fafaff;
+    border: 1px solid #e4e2ff;
+    border-radius: 10px;
+    min-width: 0;
+  }
+  
+  .student-detail-item span,
+  .student-result-item span {
+    display: block;
+    margin-bottom: 8px;
+    color: #77778c;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .student-detail-item strong {
+    display: block;
+    color: #1f1f4d;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  
+  /* Marks Card */
+  
+  .student-marks-header h2 {
+    margin-bottom: 7px;
+  }
+  
+  .student-marks-header p {
+    margin: 0 0 24px;
+    color: #44445a;
+    font-size: 14px;
+  }
+  
+  .student-dashboard-status {
+    padding: 18px;
+    border-radius: 10px;
+    background: #f4f3ff;
+    color: #6c63ff;
+    font-weight: 600;
+    text-align: center;
+  }
+  
+  .student-dashboard-error {
+    padding: 14px;
+    border: 1px solid #ffcaca;
+    border-radius: 9px;
+    background: #fff1f1;
+    color: #d32f2f;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  
+  /* Results */
+  
+  .student-marks-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  
+  .student-result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  
+  .student-result-item {
+    padding: 22px;
+    background: #fafaff;
+    border: 1px solid #e4e2ff;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s ease;
+  }
+  
+  .student-result-item:hover {
+    border-color: #6c63ff;
+    transform: translateY(-3px);
+  }
+  
+  .student-result-item strong {
+    color: #1f1f4d;
+    font-size: 27px;
+    font-weight: 800;
+  }
+  
+  .student-percentage-item strong {
+    color: #6c63ff;
+  }
+  
+  /* Performance Progress */
+  
+  .student-result-progress {
+    padding: 20px;
+    background: #fafaff;
+    border: 1px solid #e4e2ff;
+    border-radius: 12px;
+  }
+  
+  .student-result-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 14px;
+  }
+  
+  .student-result-progress-header span {
+    color: #44445a;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .student-result-progress-header strong {
+    color: #6c63ff;
+    font-size: 16px;
+  }
+  
+  .student-result-progress-bar {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    background: #e9e7ff;
+    border-radius: 20px;
+  }
+  
+  .student-result-progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, #6c63ff, #8a7bff);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+  }
+  
+  /* Responsive */
+  
+  @media (max-width: 768px) {
+    .student-dashboard-page {
+      padding: 30px 16px;
+    }
+  
+    .student-account-details,
+    .student-result-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .student-welcome-card {
+      padding: 22px;
+    }
+  
+    .student-account-card,
+    .student-marks-card {
+      padding: 22px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .student-dashboard-page {
+      padding: 22px 12px;
+    }
+  
+    .student-welcome-card {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .student-welcome-card h2 {
+      font-size: 21px;
+    }
+  
+    .student-account-card,
+    .student-marks-card {
+      padding: 18px;
+    }
+  
+    .student-result-item strong {
+      font-size: 24px;
+    }
+  }
+  

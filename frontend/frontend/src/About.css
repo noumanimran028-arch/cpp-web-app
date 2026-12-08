@@ -1,0 +1,452 @@
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+   *,
+   *::before,
+   *::after {
+       box-sizing: border-box;
+   }
+   
+   body {
+       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       color: #1a1a2e;
+       line-height: 1.65;
+       background: #fafaff;
+   }
+   
+   /* Page wrapper breathing room */
+   .about-page,
+   div:has(> .about-hero-img) {
+       max-width: 1200px;
+       margin: 0 auto;
+       padding: 0 24px 60px;
+   }
+   
+   img {
+       display: block;
+       max-width: 100%;
+   }
+   
+   /* Headings */
+   h1 {
+       font-size: clamp(1.8rem, 4vw, 2.75rem);
+       font-weight: 800;
+       line-height: 1.2;
+       margin: 32px 0 16px;
+       color: #16163a;
+   }
+   
+   h2 {
+       font-size: clamp(1.4rem, 3vw, 2rem);
+       font-weight: 700;
+       margin: 40px 0 16px;
+       color: #1f1f4d;
+   }
+   
+   h3 {
+       font-size: clamp(1.05rem, 2vw, 1.3rem);
+       font-weight: 600;
+       margin: 0 0 10px;
+   }
+   
+   p {
+       margin: 0 0 14px;
+       color: #44445a;
+   }
+   
+   /* =========================================================
+      HERO IMAGE
+      ========================================================= */
+   .about-hero-img {
+       width: 100%;
+       height: min(70vh, 620px);
+       margin: 20px auto;
+       border-radius: 16px;
+       object-fit: cover;
+       box-shadow: 0 20px 45px -20px rgba(108, 99, 255, 0.45);
+       transition: transform 0.5s ease, box-shadow 0.5s ease;
+   }
+   
+   .about-hero-img:hover {
+       transform: translateY(-4px);
+       box-shadow: 0 28px 55px -22px rgba(108, 99, 255, 0.55);
+   }
+   
+   /* =========================================================
+      SECTION SPACING
+      ========================================================= */
+   .section-spaced {
+       margin-top: 64px;
+   }
+   
+   /* =========================================================
+      MISSION / VISION GRID
+      ========================================================= */
+   .about-mv-grid {
+       display: grid;
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+       gap: 48px;
+       align-items: center;
+       margin-top: 40px;
+   }
+   
+   .about-box,
+   .value-card,
+   .choose-card {
+       border: 2px solid #e4e2ff;
+       background: #ffffff;
+       border-radius: 16px;
+       padding: 28px;
+       transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+   }
+   
+   .about-box:hover,
+   .value-card:hover,
+   .choose-card:hover {
+       transform: translateY(-6px);
+       border-color: #6c63ff;
+       box-shadow: 0 18px 40px -18px rgba(108, 99, 255, 0.45);
+   }
+   
+   .about-side-img,
+   .join-image img {
+       width: 100%;
+       height: 320px;
+       object-fit: cover;
+       border-radius: 16px;
+       box-shadow: 0 14px 34px -20px rgba(0, 0, 0, 0.35);
+   }
+   
+   /* =========================================================
+      LISTS
+      ========================================================= */
+   ul {
+       list-style: none;
+       padding: 0;
+       margin: 20px 0 0;
+       display: grid;
+       gap: 12px;
+   }
+   
+   ul li {
+       position: relative;
+       padding: 14px 18px 14px 48px;
+       background: #fff;
+       border-radius: 12px;
+       border: 1px solid #ecebff;
+       transition: background 0.25s ease, transform 0.25s ease;
+   }
+   
+   ul li::before {
+       content: "✓";
+       position: absolute;
+       left: 16px;
+       top: 50%;
+       transform: translateY(-50%);
+       width: 22px;
+       height: 22px;
+       background: #6c63ff;
+       color: #fff;
+       border-radius: 50%;
+       font-size: 12px;
+       font-weight: 700;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+   }
+   
+   ul li:hover {
+       background: #f5f4ff;
+       transform: translateX(4px);
+   }
+   
+   /* =========================================================
+      VALUES GRID
+      ========================================================= */
+   .values-grid {
+       display: grid;
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+       gap: 24px;
+       margin-top: 24px;
+   }
+   
+   .value-card h3 {
+       color: #6c63ff;
+   }
+   
+   /* =========================================================
+      AUDIENCE ROWS
+      ========================================================= */
+   .audience-list {
+       display: grid;
+       gap: 36px;
+       margin-top: 24px;
+   }
+   
+   .audience-row {
+       display: grid;
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+       align-items: center;
+       gap: 32px;
+       padding: 24px;
+       background: #fff;
+       border-radius: 16px;
+       border: 1px solid #ecebff;
+       transition: box-shadow 0.3s ease, transform 0.3s ease;
+   }
+   
+   .audience-row:hover {
+       transform: translateY(-4px);
+       box-shadow: 0 16px 36px -20px rgba(108, 99, 255, 0.45);
+   }
+   
+   .audience-img {
+       width: 100%;
+       height: 220px;
+       object-fit: cover;
+       border-radius: 14px;
+   }
+   
+   /* =========================================================
+      WHY CHOOSE
+      ========================================================= */
+   .why-choose {
+       margin-top: 72px;
+       text-align: center;
+   }
+   
+   .choose-grid {
+       display: grid;
+       grid-template-columns: repeat(3, minmax(0, 1fr));
+       gap: 24px;
+       margin-top: 28px;
+       text-align: left;
+   }
+   
+   .choose-card h3 {
+       color: #16163a;
+   }
+   
+   /* =========================================================
+      JOIN FUTURE
+      ========================================================= */
+   .join-future {
+       display: grid;
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+       align-items: center;
+       gap: 48px;
+       margin-top: 72px;
+       padding: 40px;
+       background: linear-gradient(135deg, #f4f3ff 0%, #eef6ff 100%);
+       border-radius: 24px;
+   }
+   
+   .join-content button {
+       margin-top: 16px;
+       padding: 14px 32px;
+       border: none;
+       border-radius: 10px;
+       background: linear-gradient(135deg, #6c63ff, #8a7bff);
+       color: #fff;
+       font-size: 16px;
+       font-weight: 600;
+       cursor: pointer;
+       box-shadow: 0 12px 26px -12px rgba(108, 99, 255, 0.8);
+       transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+   }
+   
+   .join-content button:hover {
+       transform: translateY(-2px);
+       opacity: 0.95;
+       box-shadow: 0 16px 32px -12px rgba(108, 99, 255, 0.9);
+   }
+   
+   .join-content button:active {
+       transform: translateY(0);
+   }
+   
+   /* =========================================================
+      NEXORA ANIMATED LOGO
+      ========================================================= */
+   .nexora-logo {
+       margin: 80px auto 0;
+       font-size: clamp(2.5rem, 12vw, 150px);
+       font-weight: 900;
+       letter-spacing: 0.12em;
+       text-align: center;
+       color: #6c63ff;
+       white-space: nowrap;
+       overflow: hidden;
+       text-shadow: 0 8px 30px rgba(108, 99, 255, 0.25);
+   }
+   
+   .nexora-letter {
+       display: inline-block;
+       animation: letterAnimation 1.5s ease both;
+   }
+   
+   .nexora-letter:nth-child(1) { animation-delay: 0s; }
+   .nexora-letter:nth-child(2) { animation-delay: 0.9s; }
+   .nexora-letter:nth-child(3) { animation-delay: 1.8s; }
+   .nexora-letter:nth-child(4) { animation-delay: 2.7s; }
+   .nexora-letter:nth-child(5) { animation-delay: 3.6s; }
+   .nexora-letter:nth-child(6) { animation-delay: 4.5s; }
+   
+   @keyframes letterAnimation {
+       from {
+           opacity: 0;
+           transform: translateY(50px);
+       }
+       to {
+           opacity: 1;
+           transform: translateY(0);
+       }
+   }
+   
+   /* =========================================================
+      RESPONSIVE BREAKPOINTS
+      ========================================================= */
+   
+   /* Large tablets */
+   @media (max-width: 1200px) {
+       .choose-grid {
+           grid-template-columns: repeat(2, minmax(0, 1fr));
+       }
+   
+       .nexora-logo {
+           font-size: clamp(2.2rem, 10vw, 110px);
+       }
+   }
+   
+   /* Tablets */
+   @media (max-width: 992px) {
+       .about-hero-img {
+           height: min(60vh, 520px);
+       }
+   
+       .about-mv-grid,
+       .join-future {
+           grid-template-columns: 1fr;
+           gap: 28px;
+       }
+   
+       .join-future {
+           padding: 28px;
+       }
+   
+       .about-side-img,
+       .join-image img {
+           height: 280px;
+       }
+   
+       .values-grid {
+           grid-template-columns: repeat(2, minmax(0, 1fr));
+       }
+   }
+   
+   /* Small tablets / large phones */
+   @media (max-width: 768px) {
+       .about-page,
+       div:has(> .about-hero-img) {
+           padding: 0 16px 48px;
+       }
+   
+       .about-hero-img {
+           height: auto;
+           min-height: 200px;
+           max-height: 380px;
+           border-radius: 12px;
+       }
+   
+       .about-side-img,
+       .join-image img {
+           height: 240px;
+       }
+   
+       .values-grid,
+       .choose-grid {
+           grid-template-columns: 1fr;
+       }
+   
+       .audience-row {
+           grid-template-columns: 1fr;
+           gap: 18px;
+           padding: 20px;
+           text-align: center;
+       }
+   
+       .audience-img {
+           width: 100%;
+           height: 220px;
+       }
+   
+       .section-spaced,
+       .why-choose,
+       .join-future {
+           margin-top: 48px;
+       }
+   
+       .nexora-logo {
+           letter-spacing: 0.06em;
+       }
+   }
+   
+   /* Phones */
+   @media (max-width: 480px) {
+       .about-page,
+       div:has(> .about-hero-img) {
+           padding: 0 12px 40px;
+       }
+   
+       .about-hero-img {
+           min-height: 170px;
+           max-height: 300px;
+       }
+   
+       .about-box,
+       .value-card,
+       .choose-card {
+           padding: 18px;
+       }
+   
+       .about-side-img,
+       .join-image img,
+       .audience-img {
+           height: 200px;
+       }
+   
+       ul li {
+           padding: 12px 14px 12px 42px;
+           font-size: 0.95rem;
+       }
+   
+       .section-spaced,
+       .why-choose,
+       .join-future {
+           margin-top: 36px;
+       }
+   
+       .join-future {
+           padding: 20px;
+           border-radius: 18px;
+       }
+   
+       .join-content button {
+           width: 100%;
+       }
+   
+       .nexora-logo {
+           letter-spacing: 0.04em;
+       }
+   }
+   
+   /* Reduce motion for accessibility */
+   @media (prefers-reduced-motion: reduce) {
+       *,
+       *::before,
+       *::after {
+           animation-duration: 0.01ms !important;
+           animation-iteration-count: 1 !important;
+           transition-duration: 0.01ms !important;
+       }
+   }

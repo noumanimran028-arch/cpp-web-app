@@ -1,7 +1,7 @@
-import { useState } from "react";
+/*import { useState } from "react";
 import "./App.css";
 
-const API_URL = "https://broken-accommodations-servers-duke.trycloudflare.com/person";
+const API_URL = "http://localhost:8080/person";
 
 function App() {
   const [name, setName] = useState("");
@@ -134,3 +134,264 @@ function App() {
 }
 
 export default App;
+*/
+
+
+ //Old method of name and status
+
+
+/*
+import { useState } from "react";
+import Login from './Login';
+import SignUp from './SignUp';
+import CreateStudent from "./CreateStudent";
+function App() {
+
+    const [name, setName] = useState("");
+    const [status, setStatus] = useState("Present");
+    const [student, setStudent] = useState(null);
+
+    const sendData = async () => {
+
+        const response = await fetch("http://localhost:8080/api/student", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                name: name,
+                status: status
+            })
+
+        });
+
+        const data = await response.json();
+        
+        setStudent(data);
+
+        console.log(data);
+        
+
+    };
+
+    return (
+
+        <div>
+                  <CreateStudent />
+
+            <h1>Student Form</h1>
+
+            <input
+                type="text"
+                placeholder="Enter Student Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+            />
+
+            <br /><br />
+
+            <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+            >
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+
+            <br /><br />
+
+            <button onClick={sendData}>
+                Submit
+            </button>
+
+            {student && (
+                <div>
+                    <h2>Student Details</h2>
+                    <p>Name: {student.name}</p>
+                    <p>Status: {student.status}</p>
+                </div>
+            )}
+        <SignUp />
+        <Login />
+        </div>
+
+    );
+
+}
+
+export default App;
+
+
+
+
+
+
+
+
+
+/*
+import { useState, useEffect } from "react";
+
+function App() {
+
+    const [name, setName] = useState("");
+    const [status, setStatus] = useState("");
+
+    const [students, setStudents] = useState([]);
+    const [message, setMessage] = useState("");
+
+    // Get All Students
+    const getStudents = async () => {
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:8080/api/students"
+            );
+
+            const data = await response.json();
+
+            setStudents(data);
+
+        }
+        catch (error) {
+
+            console.log(error);
+
+        }
+
+    };
+
+    // Load Students When Component Mounts
+    useEffect(() => {
+
+        getStudents();
+
+    }, []);
+
+    // Add Student
+    const handleSubmit = async (e) => {
+
+        e.preventDefault();
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:8080/api/student",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        status
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message);
+            }
+
+            setMessage("Student added successfully!");
+
+            setName("");
+            setStatus("");
+
+            // Refresh Students List
+            getStudents();
+
+        }
+        catch (error) {
+
+            setMessage(error.message);
+
+        }
+
+    };
+
+    return (
+
+        <div>
+
+            <h2>Add New Student</h2>
+
+            <form onSubmit={handleSubmit}>
+
+                <input
+                    type="text"
+                    placeholder="Student Name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                />
+
+                <input
+                    type="text"
+                    placeholder="Student Status"
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value)}
+                    required
+                />
+
+                <button type="submit">
+                    Add Student
+                </button>
+
+            </form>
+
+            <p>{message}</p>
+
+            <hr />
+
+            <h2>All Students</h2>
+
+            {students.length === 0 ? (
+
+                <p>No students available.</p>
+
+            ) : (
+
+                students.map((student, index) => (
+
+                    <div key={index}>
+
+                        <h3>Student {index + 1}</h3>
+
+                        <p>Name: {student.name}</p>
+
+                        <p>Status: {student.status}</p>
+
+                        <hr />
+
+                    </div>
+
+                ))
+
+            )}
+
+        </div>
+
+    );
+
+}
+
+export default App;
+*/
+
+import { BrowserRouter } from "react-router-dom";
+import Navbar from "./Navbar";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Navbar />
+    </BrowserRouter>
+  );
+}
