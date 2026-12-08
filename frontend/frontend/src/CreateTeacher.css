@@ -1,204 +1,257 @@
 
+/* =================================
+   CREATE TEACHER PAGE
+================================= */
+
 .create-teacher-page {
-  width: 100%;
-  min-height: 80vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
-  box-sizing: border-box;
-  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: #1a1a2e;
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #fafaff;
+    color: #1a1a2e;
 }
 
+/* =================================
+   FORM CARD
+================================= */
+
 .teacher-form-card {
-  width: 100%;
-  max-width: 500px;
-  background: #ffffff;
-  border: 2px solid #e4e2ff;
-  border-radius: 16px;
-  padding: 35px;
-  box-sizing: border-box;
-  box-shadow: 0 8px 25px rgba(108, 99, 255, 0.08);
-  transition: 0.3s ease;
+    width: 100%;
+    max-width: 550px;
+    padding: 40px;
+    background: #ffffff;
+    border: 2px solid #e4e2ff;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px -22px rgba(108, 99, 255, 0.35);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
 }
 
 .teacher-form-card:hover {
-  border-color: #6c63ff;
-  box-shadow: 0 12px 30px rgba(108, 99, 255, 0.14);
+    transform: translateY(-4px);
+    border-color: #6c63ff;
+    box-shadow: 0 22px 45px -20px rgba(108, 99, 255, 0.45);
 }
 
+/* =================================
+   HEADING
+================================= */
+
 .teacher-form-heading {
-  text-align: center;
-  margin-bottom: 30px;
+    text-align: center;
+    margin-bottom: 32px;
 }
 
 .teacher-form-heading h1 {
-  color: #16163a;
-  font-size: clamp(1.8rem, 4vw, 2.3rem);
-  font-weight: 800;
-  margin: 0 0 10px;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 14px;
+    color: #16163a;
 }
 
 .teacher-form-heading p {
-  color: #44445a;
-  font-size: 15px;
-  margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #44445a;
+    margin: 0;
 }
 
+/* =================================
+   FORM
+================================= */
+
 .teacher-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
 }
 
 .teacher-input-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
 }
 
 .teacher-input-group label {
-  color: #1f1f4d;
-  font-size: 15px;
-  font-weight: 600;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f1f4d;
 }
 
 .teacher-input-group input {
-  width: 100%;
-  padding: 13px 15px;
-  box-sizing: border-box;
-  border: 1.5px solid #e4e2ff;
-  border-radius: 10px;
-  outline: none;
-  background: #fafaff;
-  color: #1a1a2e;
-  font-size: 15px;
-  font-family: inherit;
-  transition: 0.3s ease;
-}
-
-.teacher-input-group input:focus {
-  border-color: #6c63ff;
-  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12);
-  background: #ffffff;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #e4e2ff;
+    border-radius: 10px;
+    outline: none;
+    box-sizing: border-box;
+    background: #fafaff;
+    color: #1a1a2e;
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
 }
 
 .teacher-input-group input::placeholder {
-  color: #9999ad;
+    color: #9999ae;
 }
 
+.teacher-input-group input:focus {
+    border-color: #6c63ff;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.12);
+}
+
+/* =================================
+   SUBMIT BUTTON
+================================= */
+
 .teacher-submit-btn {
-  width: 100%;
-  padding: 14px 20px;
-  margin-top: 8px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #6c63ff, #8a7bff);
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  box-shadow: 0 5px 15px rgba(108, 99, 255, 0.2);
-  transition: 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6c63ff, #8a7bff);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 12px 26px -12px rgba(108, 99, 255, 0.8);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                opacity 0.25s ease;
 }
 
 .teacher-submit-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+    transform: translateY(-3px);
+    opacity: 0.95;
+    box-shadow: 0 16px 32px -12px rgba(108, 99, 255, 0.9);
+}
+
+.teacher-submit-btn:active {
+    transform: translateY(0);
 }
 
 .teacher-submit-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
+    opacity: 0.65;
+    cursor: not-allowed;
 }
 
-.teacher-success,
-.teacher-error {
-  padding: 12px 15px;
-  border-radius: 10px;
-  margin: 20px 0 0;
-  font-size: 14px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
+/* =================================
+   SUCCESS MESSAGE
+================================= */
 
 .teacher-success {
-  color: #167044;
-  background: #eafaf1;
-  border: 1px solid #b8ebce;
+    margin-top: 25px;
+    padding: 16px;
+    border: 1px solid #a7e8c0;
+    border-radius: 10px;
+    background: #effcf4;
+    color: #176b3a;
+    overflow-wrap: anywhere;
 }
+
+.teacher-success strong {
+    font-size: 16px;
+}
+
+.teacher-success p {
+    margin: 6px 0 0;
+    color: #176b3a;
+    font-size: 14px;
+}
+
+/* =================================
+   ERROR MESSAGE
+================================= */
 
 .teacher-error {
-  color: #b42318;
-  background: #fff0ef;
-  border: 1px solid #ffd0cc;
+    margin-top: 25px;
+    padding: 16px;
+    border: 1px solid #ffc4c4;
+    border-radius: 10px;
+    background: #fff2f2;
+    color: #b42318;
+    overflow-wrap: anywhere;
 }
 
+.teacher-error strong {
+    font-size: 16px;
+}
+
+.teacher-error p {
+    margin: 6px 0 0;
+    color: #b42318;
+    font-size: 14px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
 @media (max-width: 600px) {
-  .create-teacher-page {
-    padding: 25px 15px;
-  }
 
-  .teacher-form-card {
-    padding: 25px 20px;
-  }
+    .create-teacher-page {
+        padding: 35px 15px;
+    }
 
-  .teacher-form-heading h1 {
-    font-size: 1.8rem;
-  }
+    .teacher-form-card {
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    .teacher-form-heading h1 {
+        font-size: 1.8rem;
+    }
+
+    .teacher-input-group input {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .teacher-submit-btn {
+        padding: 13px;
+        font-size: 15px;
+    }
 }
 
 @media (max-width: 380px) {
-  .teacher-form-card {
-    padding: 20px 15px;
-  }
 
-  .teacher-input-group input {
-    font-size: 14px;
-  }
+    .teacher-form-card {
+        padding: 22px 15px;
+    }
+
+    .teacher-form-heading h1 {
+        font-size: 1.5rem;
+    }
+
+    .teacher-form-heading p {
+        font-size: 13px;
+    }
 }
 
-/* Default: No Top Spacing */
-.student-data-page {
-  padding-top: 0 !important;
-}
+/* =================================
+   FIX NAVBAR OVERLAP ON 320px
+================================= */
 
-/* 320px Screen Navbar and Card Fix */
 @media (max-width: 320px) {
-  .create-teacher-page {
-    width: 100%;
-    min-height: 100vh;
-    height: auto;
-    padding: 200px 10px 30px !important;
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-start;
-    box-sizing: border-box;
-  }
 
-  .teacher-form-card {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 20px 12px;
-    box-sizing: border-box;
-  }
+    .create-teacher-page {
+        padding: 150px 12px 25px !important;
+        align-items: flex-start;
+    }
 
-  .teacher-form-heading h1 {
-    font-size: 23px;
-    line-height: 1.3;
-  }
-
-  .teacher-form-heading p {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .teacher-input-group input {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-  }
+    .teacher-form-card {
+        margin-top: 10px;
+        padding: 22px 15px;
+    }
 }
