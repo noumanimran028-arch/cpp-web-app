@@ -1,7 +1,8 @@
+
 .student-data-page {
     width: 100%;
     min-height: 80vh;
-    padding: 40px 20px;
+    padding: 0 20px 30px;
     box-sizing: border-box;
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: #1a1a2e;
@@ -10,7 +11,7 @@
 .student-data-container {
     width: 100%;
     max-width: 900px;
-    margin: auto;
+    margin: 0 auto;
 }
 
 .student-data-heading {
@@ -34,6 +35,8 @@
 /* Marks Form Card */
 
 .student-marks-card {
+    width: 100%;
+    box-sizing: border-box;
     background: #ffffff;
     border: 2px solid #e4e2ff;
     border-radius: 16px;
@@ -189,15 +192,9 @@
     overflow-wrap: anywhere;
 }
 
-/* Responsive Design */
+/* Tablet */
 
-/* Responsive Design */
 @media (max-width: 768px) {
-    .student-data-page {
-        padding: 110px 15px 25px;
-        min-height: 100vh;
-    }
-
     .student-marks-item {
         grid-template-columns: 1fr 1fr;
         padding: 18px;
@@ -208,18 +205,19 @@
     }
 }
 
+/* Mobile */
+
 @media (max-width: 480px) {
     .student-data-page {
-        padding: 110px 12px 25px;
+        padding-left: 12px;
+        padding-right: 12px;
     }
 
     .student-data-container {
-        width: 100%;
         max-width: 100%;
     }
 
     .student-data-heading {
-        padding-top: 10px;
         margin-bottom: 25px;
     }
 
@@ -235,8 +233,6 @@
     }
 
     .student-marks-card {
-        width: 100%;
-        box-sizing: border-box;
         padding: 18px 12px;
     }
 
@@ -255,88 +251,20 @@
     }
 }
 
-/* Fixed Navbar Overlap Fix */
-
-.student-data-page {
-    position: relative;
-    display: flow-root;
-    width: 100%;
-    min-height: 100vh;
-    padding: 130px 20px 30px !important;
-    box-sizing: border-box;
-    overflow: visible;
-    z-index: auto;
-}
-
-.student-data-container {
-    position: relative;
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    z-index: auto;
-}
-
-/* Navbar Overlap Fix */
-
-.student-data-page {
-    padding-top: 110px !important;
-}
-
-@media (max-width: 768px) {
+/* 320px Navbar Overlap Fix */
+@media (max-width: 320px) {
     .student-data-page {
-        padding: 110px 15px 25px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .student-data-page {
-        padding: 110px 12px 25px !important;
+        padding: 170px 12px 25px !important;
+        min-height: 100vh;
+        box-sizing: border-box;
     }
 
     .student-data-heading {
-        padding-top: 10px;
+        padding-top: 0;
+        margin-top: 0;
     }
 
-    .student-data-heading h1 {
-        font-size: 25px;
-        line-height: 1.3;
-    }
-
-    .student-marks-card {
-        padding: 18px 12px;
-    }
-
-    .student-marks-item {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Final Navbar Spacing Fix */
-
-.student-data-page {
-    padding-top: 150px !important;
-}
-
-@media (max-width: 768px) {
-    .student-data-page {
-        padding: 150px 15px 25px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .student-data-page {
-        padding: 150px 12px 25px !important;
-    }
-}
-
-/* Default: No Top Spacing */
-.student-data-page {
-    padding-top: 0 !important;
-}
-
-/* Only 320px Screen */
-@media (max-width: 320px) {
-    .student-data-page {
-        padding: 100px 12px 25px !important;
+    .student-data-container {
+        margin-top: 0;
     }
 }
