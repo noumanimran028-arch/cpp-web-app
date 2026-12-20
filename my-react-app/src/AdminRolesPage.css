@@ -1,0 +1,269 @@
+/* ============================================================
+   AdminRolesPage.css — Final Light Purple Glass
+   ============================================================ */
+
+   .ar-page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 18px 56px;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #ffffff;
+    min-height: 100vh;
+    background: #4a3f96;
+  }
+  
+  .ar-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(233, 213, 255, 0.35);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.20);
+  }
+  
+  .ar-brand { display: flex; align-items: center; gap: 12px; }
+  
+  .ar-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.5);
+  }
+  
+  .ar-kicker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #f3e8ff;
+  }
+  
+  .ar-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .ar-btn-cancel {
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1px solid rgba(233, 213, 255, 0.50);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .ar-btn-cancel:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.20);
+    border-color: #a855f7;
+  }
+  .ar-btn-cancel:disabled { opacity: 0.6; cursor: not-allowed; }
+  
+  .ar-panel {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(233, 213, 255, 0.35);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.20);
+  }
+  
+  .ar-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .ar-panel-header h2 { margin: 4px 0 0; font-size: 1.1rem; color: #fff; }
+  
+  .ar-section-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: #f3e8ff;
+  }
+  
+  .ar-search-panel { margin-bottom: 20px; }
+  
+  .ar-search-row {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  
+  .ar-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 200px;
+  }
+  .ar-field label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(243, 232, 255, 0.92);
+  }
+  .ar-field input {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(233, 213, 255, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #fff;
+    transition: border-color 0.18s ease;
+  }
+  .ar-field input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #a855f7;
+  }
+  
+  .ar-counts { display: flex; gap: 8px; flex-wrap: wrap; }
+  
+  .ar-id-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    color: #fff;
+    white-space: nowrap;
+  }
+  
+  .ar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  
+  .ar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .ar-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(233, 213, 255, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    transition: border-color 0.18s ease;
+  }
+  .ar-card:hover { border-color: #a855f7; }
+  
+  .ar-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+  }
+  
+  .ar-card-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  
+  .ar-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    flex-shrink: 0;
+  }
+  .ar-avatar.gold { background: linear-gradient(135deg, #c2410c, #9a3412); }
+  .ar-avatar.emerald { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  
+  .ar-name {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+  .ar-email {
+    font-size: 0.78rem;
+    color: rgba(243, 232, 255, 0.92);
+    overflow-wrap: anywhere;
+  }
+  .ar-uid {
+    width: 100%;
+    padding-top: 6px;
+    border-top: 1px solid rgba(233, 213, 255, 0.25);
+    font-size: 0.78rem;
+    color: rgba(243, 232, 255, 0.78);
+    word-break: break-all;
+  }
+  
+  .ar-empty {
+    padding: 24px;
+    text-align: center;
+    border: 1px dashed rgba(233, 213, 255, 0.65);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(243, 232, 255, 0.92);
+    font-size: 0.9rem;
+  }
+  
+  .ar-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    border: 1px solid transparent;
+  }
+  .ar-toast.error {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fca5a5;
+    border-color: rgba(248, 113, 113, 0.5);
+  }
+  
+  @media (max-width: 960px) {
+    .ar-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .ar-page { padding: 16px 12px 44px; }
+    .ar-topbar { padding: 14px; }
+    .ar-topbar h1 { font-size: 1.15rem; }
+    .ar-search-row { flex-direction: column; align-items: stretch; }
+    .ar-card-top { flex-wrap: wrap; }
+  }
+  @media (max-width: 480px) {
+    .ar-panel { padding: 14px; }
+    .ar-logo { width: 40px; height: 40px; }
+  }

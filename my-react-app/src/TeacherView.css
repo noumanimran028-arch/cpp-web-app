@@ -1,0 +1,136 @@
+/* ============================================================
+   TeacherView.css — Final Light Purple Glass
+   ============================================================ */
+
+   .tv-container {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 24px;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #fff;
+    background: #4a3f96;
+    border-radius: 20px;
+    min-height: 100vh;
+  }
+  
+  .tv-container h2 { margin: 0 0 6px; font-size: 1.35rem; color: #fff; }
+  .tv-container h3 { margin: 0 0 10px; font-size: 1.1rem; color: #fff; }
+  .tv-container h4 { margin: 0 0 8px; font-size: 0.95rem; color: #fff; }
+  
+  .tv-subtext {
+    color: rgba(243, 232, 255, 0.92);
+    margin-bottom: 16px;
+    font-size: 0.88rem;
+  }
+  
+  .tv-error {
+    color: #fca5a5;
+    font-weight: 700;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.22);
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    margin-bottom: 12px;
+  }
+  
+  .tv-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  
+  .tv-input {
+    padding: 11px 13px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(233, 213, 255, 0.35);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    font-family: inherit;
+    color: #fff;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .tv-input::placeholder { color: rgba(233, 213, 255, 0.55); }
+  .tv-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #a855f7;
+  }
+  .tv-input:disabled { opacity: 0.55; cursor: not-allowed; }
+  
+  .tv-badge-found,
+  .tv-badge-notfound {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+  }
+  .tv-badge-found {
+    background: rgba(34, 197, 94, 0.22);
+    color: #86efac;
+    border: 1px solid rgba(74, 222, 128, 0.55);
+  }
+  .tv-badge-notfound {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.55);
+  }
+  
+  .tv-section {
+    margin-top: 16px;
+    padding: 18px;
+    border: 1px solid rgba(233, 213, 255, 0.35);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.20);
+  }
+  
+  .tv-empty {
+    color: rgba(243, 232, 255, 0.92);
+    font-size: 0.88rem;
+  }
+  
+  .tv-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(233, 213, 255, 0.35);
+  }
+  
+  .tv-th {
+    padding: 11px 12px;
+    background: rgba(168, 85, 247, 0.20);
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #e9d5ff;
+    border-bottom: 1px solid rgba(233, 213, 255, 0.35);
+  }
+  
+  .tv-td {
+    padding: 11px 12px;
+    border-bottom: 1px solid rgba(233, 213, 255, 0.25);
+    font-size: 0.88rem;
+    color: #fff;
+  }
+  .tv-table tbody tr:last-child .tv-td { border-bottom: none; }
+  
+  .tv-highlight {
+    background: rgba(251, 191, 36, 0.20);
+  }
+  
+  @media (max-width: 768px) {
+    .tv-container {
+      margin: 12px auto;
+      padding: 16px;
+      border-radius: 16px;
+    }
+    .tv-filter-grid { grid-template-columns: 1fr; }
+    .tv-table { font-size: 0.82rem; }
+    .tv-th,
+    .tv-td { padding: 8px 10px; }
+  }

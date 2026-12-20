@@ -1,0 +1,137 @@
+/* ============================================================
+   DashboardForms.css — Final Light Purple Glass
+   ============================================================ */
+
+   .df-panel {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(233, 213, 255, 0.35);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.20);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #fff;
+  }
+  
+  .df-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .df-header h2 { margin: 4px 0 0; font-size: 1.15rem; color: #fff; }
+  .df-kicker {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: #f3e8ff;
+  }
+  
+  .df-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding: 5px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(233, 213, 255, 0.35);
+  }
+  
+  .df-tab {
+    flex: 1 1 auto;
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(243, 232, 255, 0.92);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .df-tab:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.10);
+  }
+  .df-tab.active {
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    color: #fff;
+  }
+  
+  .df-form { display: flex; flex-direction: column; gap: 14px; }
+  .df-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .df-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .df-field label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(243, 232, 255, 0.92);
+  }
+  .df-field input,
+  .df-field select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(233, 213, 255, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .df-field input:focus,
+  .df-field select:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #a855f7;
+  }
+  .df-field input:disabled,
+  .df-field select:disabled { opacity: 0.55; cursor: not-allowed; }
+  
+  .df-submit {
+    padding: 11px 18px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.45);
+    transition: opacity 0.18s ease, transform 0.15s ease;
+  }
+  .df-submit:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  .df-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+  
+  .df-cancel {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(233, 213, 255, 0.50);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .df-cancel:hover {
+    background: rgba(255, 255, 255, 0.20);
+    border-color: #a855f7;
+  }
+  
+  .df-btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  
+  @media (max-width: 600px) {
+    .df-panel { padding: 14px; }
+    .df-row { grid-template-columns: 1fr; }
+    .df-tabs { gap: 4px; padding: 4px; }
+    .df-tab { font-size: 0.78rem; padding: 8px 10px; }
+    .df-btn-row { flex-direction: column; }
+    .df-btn-row button { width: 100%; }
+  }

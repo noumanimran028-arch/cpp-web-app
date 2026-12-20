@@ -1,0 +1,216 @@
+/* ============================================================
+   DashboardRoster.css — Final Light Purple Glass, single-line cards
+   ============================================================ */
+
+   .dr-panel {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(233, 213, 255, 0.35);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.20);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #fff;
+  }
+  
+  .dr-header { margin-bottom: 14px; }
+  .dr-header h2 { margin: 4px 0 0; font-size: 1.15rem; color: #fff; }
+  .dr-kicker {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: #f3e8ff;
+  }
+  
+  .dr-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding: 5px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(233, 213, 255, 0.35);
+  }
+  .dr-tab {
+    flex: 1 1 auto;
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(243, 232, 255, 0.92);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .dr-tab:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.10);
+  }
+  .dr-tab.active {
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    color: #fff;
+  }
+  
+  .dr-list { display: flex; flex-direction: column; gap: 10px; }
+  
+  .dr-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(233, 213, 255, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    flex-wrap: nowrap;
+    overflow: hidden;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .dr-card:hover {
+    border-color: #a855f7;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  
+  .dr-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    flex-shrink: 0;
+  }
+  .dr-avatar.gold { background: linear-gradient(135deg, #c2410c, #9a3412); }
+  .dr-avatar.emerald { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  
+  .dr-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  
+  .dr-info h4 {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+    max-width: 140px;
+  }
+  
+  .dr-info p {
+    margin: 0;
+    font-size: 0.76rem;
+    color: rgba(243, 232, 255, 0.92);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  
+  .dr-info > span {
+    font-size: 0.7rem;
+    color: #e9d5ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+    max-width: 160px;
+  }
+  
+  .dr-id {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    color: #fff;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  .dr-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  
+  .dr-btn-edit,
+  .dr-btn-delete {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  
+  .dr-btn-edit {
+    border: 1px solid rgba(233, 213, 255, 0.50);
+    background: rgba(168, 85, 247, 0.20);
+    color: #fff;
+  }
+  .dr-btn-edit:hover {
+    background: #a855f7;
+    color: #fff;
+  }
+  
+  .dr-btn-delete {
+    border: 1px solid rgba(248, 113, 113, 0.50);
+    background: rgba(239, 68, 68, 0.20);
+    color: #fecaca;
+  }
+  .dr-btn-delete:hover {
+    background: #f87171;
+    color: #fff;
+  }
+  
+  .dr-empty {
+    padding: 24px;
+    text-align: center;
+    border: 1px dashed rgba(233, 213, 255, 0.65);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(243, 232, 255, 0.92);
+    font-size: 0.9rem;
+  }
+  
+  @media (max-width: 768px) {
+    .dr-panel { padding: 14px; }
+  
+    .dr-card {
+      padding: 8px 12px;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  
+    .dr-card::-webkit-scrollbar { height: 4px; }
+    .dr-card::-webkit-scrollbar-thumb {
+      background: rgba(233, 213, 255, 0.40);
+      border-radius: 2px;
+    }
+    .dr-card::-webkit-scrollbar-track { background: transparent; }
+  
+    .dr-avatar { width: 28px; height: 28px; font-size: 0.78rem; }
+    .dr-info { gap: 6px; flex-shrink: 0; }
+    .dr-info h4 { font-size: 0.82rem; max-width: 120px; }
+    .dr-info p { font-size: 0.7rem; }
+    .dr-info > span { font-size: 0.66rem; max-width: 130px; }
+    .dr-id { font-size: 0.66rem; padding: 2px 7px; }
+    .dr-actions button { padding: 3px 8px; font-size: 0.68rem; }
+  }
